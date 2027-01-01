@@ -66,13 +66,16 @@ header p { font-size: 15px; }
 #source { margin-right: auto; }
 
 /* ---- Scenes ---- */
-main > section { position: relative; isolation: isolate; min-height: 100svh; padding: 80px var(--m) 48px; overflow: clip; }
+main > section { position: relative; isolation: isolate; --pad: 80px; min-height: 100svh; padding: var(--pad) var(--m) 48px; overflow: clip; }
 main > section > * { position: relative; }
 .text.crossing { mask-image: linear-gradient(transparent var(--cut), #000 calc(var(--cut) + 24px)); }
 /* full width, so the fade never trims a strip or a shade that bleeds to the edges */
 :is(#guess, #see, #choose, #end) > .text { margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); }
-main > section > .art { z-index: -1; position: sticky; top: 0; height: 100svh; margin: -80px calc(-1 * var(--m)) calc(80px - 100svh); pointer-events: none; }
+main > section > .art { z-index: -1; position: sticky; top: 0; height: 100svh; margin: calc(-1 * var(--pad)) calc(-1 * var(--m)) calc(var(--pad) - 100svh); pointer-events: none; }
 main > section > .air { position: absolute; top: 0; left: 0; width: 100%; height: 100svh; pointer-events: none; }
+/* tall scenes: the air stays with the sticky picture; its margin and the picture's collapse into one */
+main > :is(#see, #choose) > .air { position: sticky; left: auto; width: calc(100% + 2 * var(--m)); margin: -100svh calc(-1 * var(--m)) calc(var(--pad) - 100svh); }
+#sparks { position: fixed; z-index: 4; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .set { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; transition: opacity .6s; }
 .set.ready { opacity: 1; }
 .set > * { position: absolute; max-width: none; translate: calc(var(--px) * var(--depth) * 30px) calc(var(--py) * var(--depth) * 14px); transition: translate .7s ease-out, opacity 1.2s ease; }
@@ -293,6 +296,7 @@ dialog::backdrop { background: rgb(42 20 54 / .6); }
   #source { font-size: 14px; }
   /* Dusk runs the whole length of this tall page: pale words above, ink where it is light */
   main > #choose > .art { position: absolute; inset: 0; height: auto; margin: 0; }
+  main > #choose > .air { margin-top: calc(-1 * var(--pad)); }
   #choose::before { height: 860px; background: linear-gradient(#35245c, rgb(53 36 92 / .66) 56%, transparent); }
   #choose article:nth-child(2) > :is(h3, p:not(.row)) { color: var(--ink); }
   .outcome { grid-template-columns: 1fr; }
@@ -309,8 +313,7 @@ dialog::backdrop { background: rgb(42 20 54 / .6); }
   #source { order: 3; flex-basis: 100%; font-size: 14px; line-height: 1.35; text-wrap: balance; }
   #again { margin-left: auto; }
   .name { display: flex; align-items: center; gap: .25em; min-height: 44px; }
-  main > section { padding-top: 112px; }
-  main > section > .art { margin-top: -112px; margin-bottom: calc(112px - 100svh); }
+  main > section { --pad: 112px; }
   #cover, footer { --lock: min(35vw, 16vh); }
   main > #cover { padding-top: 68px; }
   #cover .lock { margin-top: 0; }
