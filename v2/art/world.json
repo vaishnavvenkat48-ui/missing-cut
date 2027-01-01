@@ -1,0 +1,918 @@
+{
+ "wide": {
+  "w": 2400,
+  "h": 1350,
+  "layers": [
+   {
+    "src": "sky.webp",
+    "x": 0,
+    "y": 0,
+    "w": 2400,
+    "h": 1350,
+    "depth": 0
+   },
+   {
+    "src": "far.webp",
+    "x": -80,
+    "y": 445,
+    "w": 2560,
+    "h": 905,
+    "depth": 0.15
+   },
+   {
+    "src": "stages.webp",
+    "x": -80,
+    "y": 515,
+    "w": 2560,
+    "h": 835,
+    "depth": 0.5
+   },
+   {
+    "src": "ground.webp",
+    "x": -80,
+    "y": 830,
+    "w": 2560,
+    "h": 520,
+    "depth": 1
+   },
+   {
+    "src": "screen.webp",
+    "x": -80,
+    "y": 262,
+    "w": 2560,
+    "h": 1088,
+    "depth": 1
+   },
+   {
+    "src": "gear.webp",
+    "x": -80,
+    "y": 416,
+    "w": 2560,
+    "h": 934,
+    "depth": 1.06
+   },
+   {
+    "src": "front.webp",
+    "x": -80,
+    "y": 843,
+    "w": 2560,
+    "h": 507,
+    "depth": 1.3
+   }
+  ],
+  "morning": "sky-morning.webp",
+  "soft": "soft.webp",
+  "screen": {
+   "x": 1330,
+   "y": 330,
+   "w": 640,
+   "h": 360,
+   "corners": [
+    [
+     1330,
+     330
+    ],
+    [
+     1970,
+     330
+    ],
+    [
+     1970,
+     690
+    ],
+    [
+     1330,
+     690
+    ]
+   ]
+  },
+  "mist": [
+   {
+    "src": "mist-far.webp",
+    "x": -80,
+    "y": 600,
+    "w": 2560,
+    "h": 400,
+    "depth": 0.5
+   },
+   {
+    "src": "mist-mid.webp",
+    "x": -80,
+    "y": 935,
+    "w": 2560,
+    "h": 400,
+    "depth": 1
+   },
+   {
+    "src": "mist-near.webp",
+    "x": -80,
+    "y": 930,
+    "w": 2560,
+    "h": 400,
+    "depth": 1.2
+   }
+  ],
+  "figures": {
+   "C02": {
+    "src": "fig-C02.webp",
+    "x": 850,
+    "y": 816,
+    "w": 272,
+    "h": 148,
+    "clear": "fig-C02-clear.webp"
+   },
+   "C04": {
+    "src": "fig-C04.webp",
+    "x": 1152,
+    "y": 801,
+    "w": 126,
+    "h": 186,
+    "clear": "fig-C04-clear.webp"
+   },
+   "C09": {
+    "src": "fig-C09.webp",
+    "x": 1417,
+    "y": 941,
+    "w": 335,
+    "h": 181,
+    "clear": "fig-C09-clear.webp"
+   },
+   "C07": {
+    "src": "fig-C07.webp",
+    "x": 1962,
+    "y": 856,
+    "w": 212,
+    "h": 174,
+    "clear": "fig-C07-clear.webp"
+   },
+   "C11": {
+    "src": "fig-C11.webp",
+    "x": 1568,
+    "y": 838,
+    "w": 233,
+    "h": 135,
+    "clear": "fig-C11-clear.webp"
+   },
+   "C12": {
+    "src": "fig-C12.webp",
+    "x": 753,
+    "y": 879,
+    "w": 189,
+    "h": 154,
+    "clear": "fig-C12-clear.webp"
+   },
+   "C01": {
+    "src": "fig-C01.webp",
+    "x": 129,
+    "y": 608,
+    "w": 973,
+    "h": 784,
+    "clear": "fig-C01-clear.webp"
+   }
+  },
+  "frontDeep": {
+   "src": "front-deep.webp",
+   "x": -80,
+   "y": 843,
+   "w": 2560,
+   "h": 1160,
+   "depth": 1.3
+  }
+ },
+ "phone": {
+  "w": 1000,
+  "h": 1780,
+  "layers": [
+   {
+    "src": "phone/sky.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1000,
+    "h": 1780,
+    "depth": 0
+   },
+   {
+    "src": "phone/far.webp",
+    "x": -80,
+    "y": 785,
+    "w": 1160,
+    "h": 995,
+    "depth": 0.15
+   },
+   {
+    "src": "phone/stages.webp",
+    "x": -80,
+    "y": 408,
+    "w": 1160,
+    "h": 1372,
+    "depth": 0.5
+   },
+   {
+    "src": "phone/ground.webp",
+    "x": -80,
+    "y": 1095,
+    "w": 1160,
+    "h": 685,
+    "depth": 1
+   },
+   {
+    "src": "phone/screen.webp",
+    "x": -80,
+    "y": 567,
+    "w": 1160,
+    "h": 1213,
+    "depth": 1
+   },
+   {
+    "src": "phone/gear.webp",
+    "x": -80,
+    "y": 965,
+    "w": 1160,
+    "h": 815,
+    "depth": 1.06
+   },
+   {
+    "src": "phone/front.webp",
+    "x": -80,
+    "y": 1372,
+    "w": 1160,
+    "h": 408,
+    "depth": 1.3
+   }
+  ],
+  "morning": "phone/sky-morning.webp",
+  "soft": "phone/soft.webp",
+  "screen": {
+   "x": 100,
+   "y": 640,
+   "w": 800,
+   "h": 450,
+   "corners": [
+    [
+     100,
+     640
+    ],
+    [
+     900,
+     640
+    ],
+    [
+     900,
+     1090
+    ],
+    [
+     100,
+     1090
+    ]
+   ]
+  },
+  "mist": [
+   {
+    "src": "phone/mist-far.webp",
+    "x": -80,
+    "y": 915,
+    "w": 1160,
+    "h": 300,
+    "depth": 0.5
+   },
+   {
+    "src": "phone/mist-mid.webp",
+    "x": -80,
+    "y": 1400,
+    "w": 1160,
+    "h": 300,
+    "depth": 1
+   },
+   {
+    "src": "phone/mist-near.webp",
+    "x": -80,
+    "y": 1460,
+    "w": 1160,
+    "h": 300,
+    "depth": 1.2
+   }
+  ],
+  "figures": {
+   "C02": {
+    "src": "phone/fig-C02.webp",
+    "x": 130,
+    "y": 1150,
+    "w": 252,
+    "h": 138,
+    "clear": "phone/fig-C02-clear.webp"
+   },
+   "C04": {
+    "src": "phone/fig-C04.webp",
+    "x": 445,
+    "y": 1103,
+    "w": 109,
+    "h": 159,
+    "clear": "phone/fig-C04-clear.webp"
+   },
+   "C11": {
+    "src": "phone/fig-C11.webp",
+    "x": 620,
+    "y": 1153,
+    "w": 199,
+    "h": 117,
+    "clear": "phone/fig-C11-clear.webp"
+   },
+   "C07": {
+    "src": "phone/fig-C07.webp",
+    "x": 710,
+    "y": 1245,
+    "w": 186,
+    "h": 153,
+    "clear": "phone/fig-C07-clear.webp"
+   },
+   "C09": {
+    "src": "phone/fig-C09.webp",
+    "x": 81,
+    "y": 1283,
+    "w": 237,
+    "h": 132,
+    "clear": "phone/fig-C09-clear.webp"
+   },
+   "C12": {
+    "src": "phone/fig-C12.webp",
+    "x": 696,
+    "y": 1421,
+    "w": 193,
+    "h": 158,
+    "clear": "phone/fig-C12-clear.webp"
+   },
+   "C01": {
+    "src": "phone/fig-C01.webp",
+    "x": -4,
+    "y": 1059,
+    "w": 948,
+    "h": 763,
+    "clear": "phone/fig-C01-clear.webp"
+   }
+  },
+  "frontDeep": {
+   "src": "phone/front-deep.webp",
+   "x": -80,
+   "y": 1372,
+   "w": 1160,
+   "h": 1500,
+   "depth": 1.3
+  }
+ },
+ "props": {
+  "peg": "peg.webp",
+  "line": "line.webp",
+  "filmEdge": "film-edge.webp"
+ },
+ "room": {
+  "wide": {
+   "w": 1600,
+   "h": 900,
+   "focus": [
+    0.7,
+    0.45
+   ],
+   "layers": [
+    {
+     "src": "room/wall.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "depth": 0
+    },
+    {
+     "src": "room/back.webp",
+     "x": 0,
+     "y": 25,
+     "w": 1600,
+     "h": 732,
+     "depth": 0.4
+    },
+    {
+     "src": "room/light.webp",
+     "x": 832,
+     "y": -100,
+     "w": 768,
+     "h": 868,
+     "depth": 0.6
+    },
+    {
+     "src": "room/editor.webp",
+     "x": 830,
+     "y": 19,
+     "w": 611,
+     "h": 856,
+     "depth": 1
+    },
+    {
+     "src": "room/bench.webp",
+     "x": 0,
+     "y": 572,
+     "w": 1600,
+     "h": 428,
+     "depth": 1
+    },
+    {
+     "src": "room/arms.webp",
+     "x": 844,
+     "y": 473,
+     "w": 592,
+     "h": 282,
+     "depth": 1
+    }
+   ],
+   "frames": [
+    {
+     "src": "room/frame-1.webp",
+     "x": 572,
+     "y": 679,
+     "w": 376,
+     "h": 186,
+     "clip": "C03",
+     "depth": 1
+    },
+    {
+     "src": "room/frame-2.webp",
+     "x": 773,
+     "y": 699,
+     "w": 354,
+     "h": 174,
+     "clip": "C05",
+     "depth": 1
+    },
+    {
+     "src": "room/frame-3.webp",
+     "x": 965,
+     "y": 699,
+     "w": 354,
+     "h": 174,
+     "clip": "C06",
+     "depth": 1
+    },
+    {
+     "src": "room/frame-4.webp",
+     "x": 1141,
+     "y": 678,
+     "w": 382,
+     "h": 188,
+     "clip": "C08",
+     "depth": 1
+    },
+    {
+     "src": "room/frame-5.webp",
+     "x": 1005,
+     "y": 379,
+     "w": 336,
+     "h": 278,
+     "clip": "C10",
+     "depth": 1
+    }
+   ],
+   "lamp": {
+    "x": 1392,
+    "y": 150
+   },
+   "screen": {
+    "x": 628,
+    "y": 392,
+    "w": 272,
+    "h": 153
+   },
+   "textSafe": {
+    "x": 72,
+    "y": 130,
+    "w": 500,
+    "h": 620
+   }
+  },
+  "phone": {
+   "w": 900,
+   "h": 1600,
+   "focus": [
+    0.52,
+    0.62
+   ],
+   "layers": [
+    {
+     "src": "phone/room/wall.webp",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 1600,
+     "depth": 0
+    },
+    {
+     "src": "phone/room/back.webp",
+     "x": 0,
+     "y": 565,
+     "w": 900,
+     "h": 639,
+     "depth": 0.4
+    },
+    {
+     "src": "phone/room/light.webp",
+     "x": 175,
+     "y": -100,
+     "w": 725,
+     "h": 1470,
+     "depth": 0.6
+    },
+    {
+     "src": "phone/room/editor.webp",
+     "x": 119,
+     "y": 489,
+     "w": 703,
+     "h": 989,
+     "depth": 1
+    },
+    {
+     "src": "phone/room/bench.webp",
+     "x": 0,
+     "y": 1155,
+     "w": 900,
+     "h": 545,
+     "depth": 1
+    },
+    {
+     "src": "phone/room/arms.webp",
+     "x": 135,
+     "y": 1016,
+     "w": 681,
+     "h": 322,
+     "depth": 1
+    }
+   ],
+   "frames": [
+    {
+     "src": "phone/room/frame-1.webp",
+     "x": 0,
+     "y": 1322,
+     "w": 383,
+     "h": 196,
+     "clip": "C03",
+     "depth": 1
+    },
+    {
+     "src": "phone/room/frame-2.webp",
+     "x": 178,
+     "y": 1341,
+     "w": 368,
+     "h": 182,
+     "clip": "C05",
+     "depth": 1
+    },
+    {
+     "src": "phone/room/frame-3.webp",
+     "x": 356,
+     "y": 1341,
+     "w": 368,
+     "h": 182,
+     "clip": "C06",
+     "depth": 1
+    },
+    {
+     "src": "phone/room/frame-4.webp",
+     "x": 517,
+     "y": 1322,
+     "w": 383,
+     "h": 196,
+     "clip": "C08",
+     "depth": 1
+    },
+    {
+     "src": "phone/room/frame-5.webp",
+     "x": 320,
+     "y": 906,
+     "w": 388,
+     "h": 319,
+     "clip": "C10",
+     "depth": 1
+    }
+   ],
+   "lamp": {
+    "x": 735,
+    "y": 590
+   },
+   "screen": {
+    "x": 52,
+    "y": 800,
+    "w": 208,
+    "h": 117
+   },
+   "textSafe": {
+    "x": 60,
+    "y": 110,
+    "w": 780,
+    "h": 420
+   }
+  }
+ },
+ "portrait": {
+  "wide": {
+   "w": 1600,
+   "h": 900,
+   "focus": [
+    0.73,
+    0.5
+   ],
+   "layers": [
+    {
+     "src": "portrait/night.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "depth": 0
+    },
+    {
+     "src": "portrait/inside.webp",
+     "x": 786,
+     "y": 54,
+     "w": 794,
+     "h": 704,
+     "depth": 0.5
+    },
+    {
+     "src": "portrait/frame.webp",
+     "x": 800,
+     "y": 8,
+     "w": 774,
+     "h": 796,
+     "depth": 0.8
+    },
+    {
+     "src": "portrait/crew.webp",
+     "x": 837,
+     "y": 152,
+     "w": 710,
+     "h": 827,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "portrait/projector.webp",
+     "x": 748,
+     "y": 504,
+     "w": 848,
+     "h": 496,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "portrait/beam.webp",
+     "x": 748,
+     "y": 10,
+     "w": 570,
+     "h": 922,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "portrait/cases.webp",
+     "x": 754,
+     "y": 834,
+     "w": 846,
+     "h": 166,
+     "depth": 1.3
+    }
+   ],
+   "frame": {
+    "x": 862,
+    "y": 70,
+    "w": 650,
+    "h": 672
+   },
+   "lamp": {
+    "x": 1108,
+    "y": 722
+   },
+   "textSafe": {
+    "x": 72,
+    "y": 130,
+    "w": 560,
+    "h": 640
+   }
+  },
+  "phone": {
+   "w": 900,
+   "h": 1600,
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "layers": [
+    {
+     "src": "phone/portrait/night.webp",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 1600,
+     "depth": 0
+    },
+    {
+     "src": "phone/portrait/inside.webp",
+     "x": 44,
+     "y": 523,
+     "w": 805,
+     "h": 793,
+     "depth": 0.5
+    },
+    {
+     "src": "phone/portrait/frame.webp",
+     "x": 58,
+     "y": 478,
+     "w": 784,
+     "h": 884,
+     "depth": 0.8
+    },
+    {
+     "src": "phone/portrait/crew.webp",
+     "x": 68,
+     "y": 677,
+     "w": 783,
+     "h": 891,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "phone/portrait/projector.webp",
+     "x": 20,
+     "y": 1070,
+     "w": 864,
+     "h": 630,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "phone/portrait/beam.webp",
+     "x": 20,
+     "y": 480,
+     "w": 570,
+     "h": 1022,
+     "depth": 1,
+     "clip": "C01"
+    },
+    {
+     "src": "phone/portrait/cases.webp",
+     "x": 4,
+     "y": 1454,
+     "w": 896,
+     "h": 212,
+     "depth": 1.3
+    }
+   ],
+   "frame": {
+    "x": 120,
+    "y": 540,
+    "w": 660,
+    "h": 760
+   },
+   "lamp": {
+    "x": 380,
+    "y": 1292
+   },
+   "textSafe": {
+    "x": 60,
+    "y": 100,
+    "w": 780,
+    "h": 400
+   }
+  }
+ },
+ "card": {
+  "back": "card-back.webp",
+  "front": "card-front.webp",
+  "w": 600,
+  "h": 900,
+  "window": {
+   "x": 48,
+   "y": 96,
+   "w": 504,
+   "h": 283.5
+  },
+  "panel": {
+   "x": 48,
+   "y": 420,
+   "w": 504,
+   "h": 416
+  }
+ },
+ "dusk": {
+  "wide": {
+   "w": 1600,
+   "h": 1000,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "end": "#afc8e4",
+   "layers": [
+    {
+     "src": "dusk.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 1000,
+     "depth": 0
+    }
+   ]
+  },
+  "phone": {
+   "w": 900,
+   "h": 1800,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "end": "#afc8e4",
+   "layers": [
+    {
+     "src": "phone/dusk.webp",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 1800,
+     "depth": 0
+    }
+   ]
+  }
+ },
+ "joins": {
+  "plum": {
+   "src": "join-plum.webp",
+   "w": 2400,
+   "h": 300,
+   "repeatX": true,
+   "bottom": "#2A1436"
+  },
+  "night": {
+   "src": "join-night.webp",
+   "w": 2400,
+   "h": 300,
+   "repeatX": true,
+   "bottom": "#141238"
+  },
+  "firstLight": {
+   "src": "join-firstLight.webp",
+   "w": 2400,
+   "h": 300,
+   "repeatX": true,
+   "bottom": "#35245C"
+  }
+ },
+ "wall": {
+  "wide": {
+   "w": 1600,
+   "h": 900,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "src": "wall/wall.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "depth": 0
+    },
+    {
+     "src": "wall/strips.webp",
+     "x": 0,
+     "y": 0,
+     "w": 1600,
+     "h": 900,
+     "depth": 0.5
+    }
+   ]
+  },
+  "phone": {
+   "w": 900,
+   "h": 1600,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "layers": [
+    {
+     "src": "phone/wall/wall.webp",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 1600,
+     "depth": 0
+    },
+    {
+     "src": "phone/wall/strips.webp",
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 1600,
+     "depth": 0.5
+    }
+   ]
+  }
+ }
+}

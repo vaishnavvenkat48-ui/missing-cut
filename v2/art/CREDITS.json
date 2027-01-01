@@ -1,0 +1,8 @@
+[
+ {"files": ["sky.webp", "sky-morning.webp", "phone/sky.webp", "phone/sky-morning.webp", "soft.webp", "phone/soft.webp"],
+  "title": "Study of Clouds with a Sunset near Rome (1786-1801)", "creator": "Simon Denis", "holder": "J. Paul Getty Museum",
+  "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://www.rawpixel.com/image/4036140/illustration-image-aesthetic-watercolor-cloud",
+  "use": "Lightened, softened and blended into the dawn gradient."},
+ {"files": ["everything else in art/"], "title": "The dawn backlot", "creator": "drawn in code for this project", "use": "tools/draw_world.mjs"}
+]

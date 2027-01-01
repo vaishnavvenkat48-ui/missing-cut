@@ -1,0 +1,5 @@
+# The repository ignores media by default; these clips are illustrations and must be published.
+!clips/*.mp4
+!clips/*.jpg
+!art/**/*.webp
+!tools/sky-study.webp

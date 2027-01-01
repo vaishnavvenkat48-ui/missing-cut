@@ -1,0 +1,107 @@
+/* The card deck. Transparent, for a dark plum wall. Art in art/ covers the drawn stand-ins when it exists. */
+@property --lift { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.deck, .deck * { box-sizing: border-box; }
+.deck { container-type: inline-size; display: grid; justify-items: center; gap: 12px; width: 100%; color: #fff1e6; font-family: "Lato", var(--body, sans-serif); font-variant-numeric: tabular-nums; }
+.deck-stage {
+  --w: min(30cqi, 42.5vh, 360px); --h: calc(var(--w) * 1.5); --gap: calc(var(--w) * .8); --deep: 16px;
+  position: relative; width: 100%; height: calc(var(--h) + 32px); perspective: 1300px; touch-action: pan-y; isolation: isolate;
+  overflow-x: clip; /* not hidden: a swinging card may rise above the box */
+}
+.deck-slot {
+  position: absolute; left: calc(50% - var(--w) / 2); top: 16px; width: var(--w); height: var(--h);
+  transform-style: preserve-3d; perspective: 1300px;
+  transform: translateX(calc(var(--off) * var(--gap))) scale(.8);
+  z-index: 2;
+  transition: transform .55s cubic-bezier(.3, .7, .2, 1), opacity .4s, visibility .4s;
+}
+.deck-slot[data-place="middle"] { transform: scale(calc(1 + var(--lift) * .05)); z-index: 3; }
+.deck-slot[data-place="far"] { transform: translateX(calc(var(--off) * var(--gap) * .82)) scale(.64); z-index: 1; }
+.deck-slot[data-place="away"] { opacity: 0; visibility: hidden; }
+/* The shadow on the floor shrinks while the card is in the air. */
+.deck-slot::after {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: -18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, #0a0214b0, #0a021400); transform: scale(calc(1 - var(--lift) * .25));
+  opacity: calc(1 - var(--lift) * .4);
+}
+.deck-tilt, .deck-flip { position: absolute; inset: 0; transform-style: preserve-3d; }
+.deck-tilt { transform: translateY(calc(var(--lift) * -14px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; }
+[data-place="middle"] .deck-flip:not(.deck-turned) { animation: deck-breathe 4.5s ease-in-out infinite; }
+@keyframes deck-breathe { 50% { translate: 0 -7px; } }
+.deck-flip.deck-turned { transform: rotateY(180deg); }
+
+.deck-face {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 4% / 2.7%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.deck-back {
+  padding: 0; cursor: pointer; transform: translateZ(calc(var(--deep) / 2));
+  /* Flat stand-in, used until the page passes Easel's picture. */
+  background: #5a2f86 center / cover; box-shadow: inset 0 0 0 6px #9a6fd0, inset 0 0 0 14px #43205f, inset 0 0 0 17px #f3bd62;
+}
+.deck-back::before { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #f3bd62; box-shadow: 0 0 0 10px #a8477f; }
+[data-place="side"] .deck-face { filter: brightness(.76); }
+[data-place="far"] .deck-face { filter: brightness(.5); }
+.deck-back:hover { filter: brightness(1.1); }
+.deck-front {
+  transform: rotateY(180deg) translateZ(calc(var(--deep) / 2)); overflow: hidden;
+  display: flex; flex-direction: column; padding: 5% 6% 4%; text-align: center; color: #2b1440;
+  background: #efe2f7 center / cover; box-shadow: inset 0 0 0 5px #9a6fd0, inset 0 0 0 8px #33164f;
+}
+.deck-back.deck-art, .deck-front.deck-art { box-shadow: none; background-color: transparent; }
+.deck-back.deck-art::before { display: none; }
+.deck-window { position: relative; flex: 0 0 auto; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #22102f; }
+.deck-window > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.deck-panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* Playfair italic is the site's voice for what is missing. Never under 20px. */
+.deck-panel h3 { margin: 2px 0 0; font: italic 600 clamp(20px, calc(var(--w) * .088), 28px)/1.1 "Playfair Display", Georgia, serif; overflow-wrap: anywhere; text-wrap: balance; }
+.deck-art .deck-panel { padding: 8px; gap: 2px; }
+.deck-panel p { margin: 0; flex: 1 1 0; min-height: 0; width: 100%; overflow: auto; font-size: clamp(13px, calc(var(--w) * .052), 16px); line-height: 1.3; overflow-wrap: anywhere; }
+.deck-front .deck-again { flex: 0 0 auto; min-height: 44px; padding: 8px 12px; color: #2b1440; background: #efe2f7e6; border-color: #6d3f99; }
+.deck-front > .deck-again { position: absolute; right: 9%; bottom: 59.5%; }
+.deck-front .deck-again:hover { background: #fff; }
+
+/* Thickness: four strips standing between the two faces. */
+.deck-edge { position: absolute; pointer-events: none; background: linear-gradient(90deg, #6c3f9d, #b993e6 45%, #4a2470); }
+.deck-left, .deck-right { top: 10px; bottom: 10px; width: var(--deep); left: calc(var(--deep) / -2); transform: rotateY(-90deg); }
+.deck-right { left: auto; right: calc(var(--deep) / -2); transform: rotateY(90deg); }
+.deck-top, .deck-bottom { left: 10px; right: 10px; height: var(--deep); top: calc(var(--deep) / -2); transform: rotateX(90deg); background: #8f66c4; }
+.deck-turned:not(.deck-swinging) .deck-edge { visibility: hidden; }
+.deck-bottom { top: auto; bottom: calc(var(--deep) / -2); transform: rotateX(-90deg); background: #3c1c5c; }
+
+.deck-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; max-width: 640px; }
+.deck-marks { display: flex; }
+.deck-mark { width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.deck-mark::before { content: ""; display: block; height: 4px; margin: 0 5px; border-radius: 2px; background: #9b7fb8; }
+.deck-mark[data-turned]::before { height: 10px; background: #f3bd62; }
+.deck-mark[aria-current]::before { box-shadow: 0 0 0 2px #1d0c2c, 0 0 0 4px #fdf1ea; }
+.deck-btn {
+  min-height: 44px; padding: 8px 18px; border: 1px solid #c79be0; border-radius: 4px; background: none;
+  color: inherit; font: 700 15px/1.2 "Lato", var(--body, sans-serif); cursor: pointer; touch-action: manipulation;
+}
+.deck-btn:hover { background: #ffffff1a; }
+.deck-all {
+  min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: 400 15px/1.2 "Lato", var(--body, sans-serif);
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer; touch-action: manipulation;
+}
+.deck-all:hover { color: #ffd48a; }
+.deck :focus-visible { outline: 3px solid #ffd48a; outline-offset: 3px; }
+.deck-panel :focus-visible { outline-color: #8a2a12; }
+.deck-window:has(video) ~ .deck-again:not(:focus-visible, :hover) { opacity: .35; }
+.deck-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container (max-width: 560px) {
+  .deck-stage { --w: min(70cqi, 40vh); --deep: 12px; }
+  .deck-mark { width: 34px; }
+  .deck-marks { order: -1; flex: 1 0 100%; justify-content: center; }
+  .deck-all { flex: 1 0 100%; }
+}
+
+/* Reduced motion: nothing swings, tilts or slides. The faces cross-fade. */
+.deck[data-reduced] .deck-slot, .deck[data-reduced] .deck-tilt { transition: none; }
+.deck[data-reduced] .deck-flip { animation: none; transform: none; transform-style: flat; }
+.deck[data-reduced] .deck-face { backface-visibility: visible; transition: opacity .4s; }
+.deck[data-reduced] .deck-front { transform: none; animation: deck-appear .4s; }
+.deck[data-reduced] .deck-turned .deck-back { opacity: 0; pointer-events: none; }
+.deck[data-reduced] .deck-edge { display: none; }
+@keyframes deck-appear { from { opacity: 0; } }
