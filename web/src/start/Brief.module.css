@@ -1,0 +1,21 @@
+.brief { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 8px 8px 8px 16px; background: var(--panel); border-radius: var(--radius); }
+.count { font-variant-numeric: tabular-nums; font-weight: 600; }
+.none { color: var(--text-soft); }
+.list { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.list li { padding-left: 8px; border-left: 4px solid var(--mint); }
+.list li.missing { border-left: 4px dashed var(--caution); }
+.list span { font-size: 14px; color: var(--text-soft); }
+.list .missing span { color: var(--caution); }
+.waiting { font-size: 14px; }
+.brief > button { margin-left: auto; }
+
+.form { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 48px; padding: 0 8px 8px 0; }
+.form legend { margin-bottom: 8px; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); column-gap: 16px; }
+.form fieldset { flex: 1 1 320px; max-width: 640px; }
+.choices label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.choices input { width: 20px; height: 20px; margin: 0; accent-color: var(--mint); }
+.order { display: grid; gap: 4px; }
+.order li { display: grid; grid-template-columns: minmax(144px, 1fr) auto auto; align-items: center; gap: 8px; }
+.order [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.actions { flex: 1 1 100%; display: flex; gap: 8px; }

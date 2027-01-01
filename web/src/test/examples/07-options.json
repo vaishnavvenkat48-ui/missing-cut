@@ -1,0 +1,138 @@
+{
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/api/projects/p1/options?in=C01"
+  },
+  "response": {
+    "body": {
+      "head_id": "r1",
+      "incoming": "C01",
+      "options": [
+        {
+          "clip_ids": [
+            "C01",
+            "C03",
+            "C05",
+            "C08",
+            "C10"
+          ],
+          "gained": [
+            "repair"
+          ],
+          "incoming": "C01",
+          "lost": [],
+          "mean_q": 86.4,
+          "outgoing": "C06",
+          "priority_count": 4,
+          "rank": [
+            0,
+            0,
+            -432,
+            "C06"
+          ]
+        },
+        {
+          "clip_ids": [
+            "C01",
+            "C03",
+            "C06",
+            "C08",
+            "C10"
+          ],
+          "gained": [
+            "repair"
+          ],
+          "incoming": "C01",
+          "lost": [],
+          "mean_q": 85.6,
+          "outgoing": "C05",
+          "priority_count": 4,
+          "rank": [
+            0,
+            0,
+            -428,
+            "C05"
+          ]
+        },
+        {
+          "clip_ids": [
+            "C01",
+            "C05",
+            "C06",
+            "C08",
+            "C10"
+          ],
+          "gained": [
+            "repair"
+          ],
+          "incoming": "C01",
+          "lost": [
+            "entry"
+          ],
+          "mean_q": 87.6,
+          "outgoing": "C03",
+          "priority_count": 4,
+          "rank": [
+            0,
+            1,
+            -438,
+            "C03"
+          ]
+        },
+        {
+          "clip_ids": [
+            "C01",
+            "C03",
+            "C05",
+            "C06",
+            "C08"
+          ],
+          "gained": [
+            "repair"
+          ],
+          "incoming": "C01",
+          "lost": [
+            "award"
+          ],
+          "mean_q": 87.2,
+          "outgoing": "C10",
+          "priority_count": 3,
+          "rank": [
+            1,
+            1,
+            -436,
+            "C10"
+          ]
+        },
+        {
+          "clip_ids": [
+            "C01",
+            "C03",
+            "C05",
+            "C06",
+            "C10"
+          ],
+          "gained": [
+            "repair"
+          ],
+          "incoming": "C01",
+          "lost": [
+            "reaction"
+          ],
+          "mean_q": 86.8,
+          "outgoing": "C08",
+          "priority_count": 3,
+          "rank": [
+            1,
+            1,
+            -434,
+            "C08"
+          ]
+        }
+      ],
+      "state_version": 3
+    },
+    "status": 200
+  }
+}

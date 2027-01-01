@@ -1,0 +1,5 @@
+.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 24px; background: var(--panel); border-bottom: 1px solid var(--caution); overflow-wrap: anywhere; }
+.bar:not(:has(p)) { position: absolute; padding: 0; border: 0; }
+.bar > :first-child:has(p), .bar > [role="status"]:has(p) { flex: 1 1 320px; max-width: 80ch; }
+.caution { border-left: 4px solid var(--caution); padding-left: 12px; }
+.actions { display: flex; gap: 8px; margin-left: auto; }

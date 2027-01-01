@@ -1,0 +1,759 @@
+{
+  "request": {
+    "body": {
+      "base_version": 4,
+      "incoming": "C01",
+      "operation": "swap",
+      "outgoing": "C06",
+      "request_id": "swap-01"
+    },
+    "method": "POST",
+    "path": "/api/projects/p1/revisions"
+  },
+  "response": {
+    "body": {
+      "approved_revision_id": null,
+      "clips": [
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C01/media/ae70dd36672b9b95/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C01/media/ae70dd36672b9b95/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C01/media/ae70dd36672b9b95/3500.jpg"
+            }
+          ],
+          "id": "C01",
+          "media_kind": "illustration",
+          "media_version": "ae70dd36672b9b95",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C01/media/ae70dd36672b9b95/proxy.mp4",
+          "q": 56,
+          "ratings": {
+            "clarity": 3,
+            "framing": 2,
+            "stability": 3
+          },
+          "reason": null,
+          "review": {
+            "basis": "Organiser confirmed",
+            "confirmed_tags": [
+              "repair"
+            ],
+            "organiser_note": "They restored the signal before doors opened.",
+            "proposal": {
+              "evidence_ms": [
+                500,
+                2000,
+                3500
+              ],
+              "model_id": null,
+              "needs_review": true,
+              "observation": "Two people adjust a cable on a projector.",
+              "prompt_version": "precomputed-example-1",
+              "source": "saved",
+              "suggestion": "unknown"
+            },
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 1,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C01/media/ae70dd36672b9b95/thumb.jpg",
+          "title": "Projector repair"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C02/media/e982f3972afbea9c/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C02/media/e982f3972afbea9c/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C02/media/e982f3972afbea9c/3500.jpg"
+            }
+          ],
+          "id": "C02",
+          "media_kind": "illustration",
+          "media_version": "e982f3972afbea9c",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C02/media/e982f3972afbea9c/proxy.mp4",
+          "q": 66,
+          "ratings": {
+            "clarity": 3,
+            "framing": 3,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "entry"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 2,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C02/media/e982f3972afbea9c/thumb.jpg",
+          "title": "Entry queue"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C03/media/f24f437119a3c8c9/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C03/media/f24f437119a3c8c9/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C03/media/f24f437119a3c8c9/3500.jpg"
+            }
+          ],
+          "id": "C03",
+          "media_kind": "illustration",
+          "media_version": "f24f437119a3c8c9",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C03/media/f24f437119a3c8c9/proxy.mp4",
+          "q": 90,
+          "ratings": {
+            "clarity": 5,
+            "framing": 4,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "entry"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 3,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C03/media/f24f437119a3c8c9/thumb.jpg",
+          "title": "Doors open"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C04/media/d65e855a4fa8b3f3/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C04/media/d65e855a4fa8b3f3/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C04/media/d65e855a4fa8b3f3/3500.jpg"
+            }
+          ],
+          "id": "C04",
+          "media_kind": "illustration",
+          "media_version": "d65e855a4fa8b3f3",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C04/media/d65e855a4fa8b3f3/proxy.mp4",
+          "q": 74,
+          "ratings": {
+            "clarity": 4,
+            "framing": 4,
+            "stability": 3
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "welcome"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 4,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C04/media/d65e855a4fa8b3f3/thumb.jpg",
+          "title": "Welcome"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C05/media/eae7e3961c505713/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C05/media/eae7e3961c505713/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C05/media/eae7e3961c505713/3500.jpg"
+            }
+          ],
+          "id": "C05",
+          "media_kind": "illustration",
+          "media_version": "eae7e3961c505713",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C05/media/eae7e3961c505713/proxy.mp4",
+          "q": 100,
+          "ratings": {
+            "clarity": 5,
+            "framing": 5,
+            "stability": 5
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "dance"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 5,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C05/media/eae7e3961c505713/thumb.jpg",
+          "title": "Dance wide"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C06/media/41918295ed19af53/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C06/media/41918295ed19af53/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C06/media/41918295ed19af53/3500.jpg"
+            }
+          ],
+          "id": "C06",
+          "media_kind": "illustration",
+          "media_version": "41918295ed19af53",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C06/media/41918295ed19af53/proxy.mp4",
+          "q": 96,
+          "ratings": {
+            "clarity": 5,
+            "framing": 4,
+            "stability": 5
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "dance"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 6,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C06/media/41918295ed19af53/thumb.jpg",
+          "title": "Dance close"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C07/media/99a85d84caed7582/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C07/media/99a85d84caed7582/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C07/media/99a85d84caed7582/3500.jpg"
+            }
+          ],
+          "id": "C07",
+          "media_kind": "illustration",
+          "media_version": "99a85d84caed7582",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C07/media/99a85d84caed7582/proxy.mp4",
+          "q": 84,
+          "ratings": {
+            "clarity": 4,
+            "framing": 5,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "dance"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 7,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C07/media/99a85d84caed7582/thumb.jpg",
+          "title": "Dance side"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C08/media/e03e681cae21cc11/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C08/media/e03e681cae21cc11/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C08/media/e03e681cae21cc11/3500.jpg"
+            }
+          ],
+          "id": "C08",
+          "media_kind": "illustration",
+          "media_version": "e03e681cae21cc11",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C08/media/e03e681cae21cc11/proxy.mp4",
+          "q": 94,
+          "ratings": {
+            "clarity": 5,
+            "framing": 5,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "reaction"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 8,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C08/media/e03e681cae21cc11/thumb.jpg",
+          "title": "Applause"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C09/media/7457ae9f384c1543/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C09/media/7457ae9f384c1543/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C09/media/7457ae9f384c1543/3500.jpg"
+            }
+          ],
+          "id": "C09",
+          "media_kind": "illustration",
+          "media_version": "7457ae9f384c1543",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C09/media/7457ae9f384c1543/proxy.mp4",
+          "q": 70,
+          "ratings": {
+            "clarity": 3,
+            "framing": 4,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "reaction"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 9,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C09/media/7457ae9f384c1543/thumb.jpg",
+          "title": "Cheering"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C10/media/2b5f597406c2b67a/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C10/media/2b5f597406c2b67a/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C10/media/2b5f597406c2b67a/3500.jpg"
+            }
+          ],
+          "id": "C10",
+          "media_kind": "illustration",
+          "media_version": "2b5f597406c2b67a",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C10/media/2b5f597406c2b67a/proxy.mp4",
+          "q": 92,
+          "ratings": {
+            "clarity": 5,
+            "framing": 3,
+            "stability": 5
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "award"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 10,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C10/media/2b5f597406c2b67a/thumb.jpg",
+          "title": "Trophy"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C11/media/3d45f505313ab716/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C11/media/3d45f505313ab716/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C11/media/3d45f505313ab716/3500.jpg"
+            }
+          ],
+          "id": "C11",
+          "media_kind": "illustration",
+          "media_version": "3d45f505313ab716",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C11/media/3d45f505313ab716/proxy.mp4",
+          "q": 76,
+          "ratings": {
+            "clarity": 4,
+            "framing": 3,
+            "stability": 4
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "curtain"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 11,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C11/media/3d45f505313ab716/thumb.jpg",
+          "title": "Curtain call"
+        },
+        {
+          "eligible": true,
+          "first_frame": 0,
+          "frame_count": 120,
+          "frames": [
+            {
+              "ms": 500,
+              "url": "/api/projects/p1/clips/C12/media/a184723d58475c49/500.jpg"
+            },
+            {
+              "ms": 2000,
+              "url": "/api/projects/p1/clips/C12/media/a184723d58475c49/2000.jpg"
+            },
+            {
+              "ms": 3500,
+              "url": "/api/projects/p1/clips/C12/media/a184723d58475c49/3500.jpg"
+            }
+          ],
+          "id": "C12",
+          "media_kind": "illustration",
+          "media_version": "a184723d58475c49",
+          "note": "",
+          "proxy_url": "/api/projects/p1/clips/C12/media/a184723d58475c49/proxy.mp4",
+          "q": 50,
+          "ratings": {
+            "clarity": 3,
+            "framing": 2,
+            "stability": 2
+          },
+          "reason": null,
+          "review": {
+            "basis": "Prepared sample label",
+            "confirmed_tags": [
+              "packdown"
+            ],
+            "organiser_note": "",
+            "proposal": null,
+            "status": "confirmed"
+          },
+          "rights": {
+            "external": false,
+            "local": true,
+            "public": false
+          },
+          "source_order": 12,
+          "status": "ready",
+          "thumbnail_url": "/api/projects/p1/clips/C12/media/a184723d58475c49/thumb.jpg",
+          "title": "Packing up"
+        }
+      ],
+      "coverage": {
+        "candidates": {
+          "curtain": [
+            "C11"
+          ],
+          "packdown": [
+            "C12"
+          ],
+          "welcome": [
+            "C04"
+          ]
+        },
+        "covered": [
+          "award",
+          "dance",
+          "reaction",
+          "repair"
+        ],
+        "mean_q": 86.4,
+        "missing": [],
+        "other_angle_ids": [
+          "C02",
+          "C06",
+          "C07",
+          "C09"
+        ],
+        "other_missing": [
+          "curtain",
+          "packdown",
+          "welcome"
+        ],
+        "priority_count": 4,
+        "priority_total": 4,
+        "unresolved_ids": []
+      },
+      "fps": 30,
+      "head_id": "r3",
+      "id": "p1",
+      "name": "Campus festival (guided)",
+      "priorities": [
+        "repair",
+        "dance",
+        "reaction",
+        "award"
+      ],
+      "revisions": [
+        {
+          "action": {
+            "clip_id": null,
+            "in": null,
+            "out": null,
+            "restored_id": null,
+            "type": "draft"
+          },
+          "blocked_ids": [],
+          "clip_ids": [
+            "C03",
+            "C05",
+            "C06",
+            "C08",
+            "C10"
+          ],
+          "id": "r1",
+          "locks": [],
+          "media_versions": {
+            "C03": "f24f437119a3c8c9",
+            "C05": "eae7e3961c505713",
+            "C06": "41918295ed19af53",
+            "C08": "e03e681cae21cc11",
+            "C10": "2b5f597406c2b67a"
+          },
+          "parent_id": null,
+          "state_at_save": 3
+        },
+        {
+          "action": {
+            "clip_id": "C08",
+            "in": null,
+            "out": null,
+            "restored_id": null,
+            "type": "lock"
+          },
+          "blocked_ids": [],
+          "clip_ids": [
+            "C03",
+            "C05",
+            "C06",
+            "C08",
+            "C10"
+          ],
+          "id": "r2",
+          "locks": [
+            "C08"
+          ],
+          "media_versions": {
+            "C03": "f24f437119a3c8c9",
+            "C05": "eae7e3961c505713",
+            "C06": "41918295ed19af53",
+            "C08": "e03e681cae21cc11",
+            "C10": "2b5f597406c2b67a"
+          },
+          "parent_id": "r1",
+          "state_at_save": 4
+        },
+        {
+          "action": {
+            "clip_id": null,
+            "in": "C01",
+            "out": "C06",
+            "restored_id": null,
+            "type": "swap"
+          },
+          "blocked_ids": [],
+          "clip_ids": [
+            "C01",
+            "C03",
+            "C05",
+            "C08",
+            "C10"
+          ],
+          "id": "r3",
+          "locks": [
+            "C08"
+          ],
+          "media_versions": {
+            "C01": "ae70dd36672b9b95",
+            "C03": "f24f437119a3c8c9",
+            "C05": "eae7e3961c505713",
+            "C08": "e03e681cae21cc11",
+            "C10": "2b5f597406c2b67a"
+          },
+          "parent_id": "r2",
+          "state_at_save": 5
+        }
+      ],
+      "state_version": 5,
+      "target_frames": 600,
+      "undo_target_id": "r2"
+    },
+    "status": 201
+  }
+}

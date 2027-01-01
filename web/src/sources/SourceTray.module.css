@@ -1,0 +1,19 @@
+.tray { container-type: inline-size; display: grid; gap: 16px; padding: 16px; background: var(--panel); border-radius: var(--radius); min-width: 0; }
+.header { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+.header > div { margin-right: auto; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 8px; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius); }
+.selected { border-color: var(--mint); box-shadow: inset 0 0 0 2px var(--mint); }
+.pick { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; background: none; border: 0; text-align: left; overflow-wrap: anywhere; }
+.pick img, .blank { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 8px; }
+.blank { display: grid; place-items: center; background: var(--panel); color: var(--text-soft); }
+.title { font-weight: 600; }
+.soft { color: var(--text-soft); font-size: 13px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.mark { color: var(--mint); font-weight: 600; }
+.warn { color: var(--caution); }
+.card > button:last-child:not(.pick) { margin-top: auto; }
+/* By the tray's own width: it is narrower beside the review panel. */
+@container (max-width: 999px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 480px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 480px) { .tray { padding: 8px; } }
+.card > button:not(.pick) { padding-inline: 4px; }

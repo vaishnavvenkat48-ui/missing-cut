@@ -1,0 +1,34 @@
+.workspace { max-width: 1760px; margin: 0 auto; padding: 16px 24px 48px; }
+.header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
+.name { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 320px; }
+.name h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name input { max-width: 480px; }
+.label { font-size: 14px; color: var(--text-soft); }
+.saved { font-size: 14px; color: var(--text-soft); overflow-wrap: anywhere; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.area { min-width: 0; scroll-margin-top: 16px; }
+.full { grid-column: span 12; }
+.seven { grid-column: span 7; }
+.seven > h2 { margin-bottom: 8px; }
+.six { grid-column: span 6; }
+.review { grid-column: span 5; }
+.review, .five { background: var(--paper); border-radius: var(--radius); }
+/* As tall as the player beside it and no taller, so the timeline stays close to both. */
+.five { grid-column: span 5; height: 0; min-height: 100%; overflow-y: auto; }
+/* A review needs the room: run on to the bottom of the window, below the header and brief. */
+.reviewing { height: calc(100dvh - 168px); }
+/* Stays in the corner while the panel scrolls, and takes no row of its own. */
+.close { position: sticky; top: 0; z-index: 1; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; }
+.close button { margin: 8px 8px 0 0; background: var(--paper); color: var(--ink); border-color: #9db3ae; }
+.close button:hover { background: #e6ece6; border-color: var(--ink); }
+.close + * header { padding-right: 80px; }
+
+@media (max-width: 899px) {
+  .workspace { padding: 8px 16px 32px; }
+  .full, .seven, .six, .review, .five { grid-column: span 12; }
+  .five, .reviewing { height: auto; overflow: visible; }
+  .name { flex-basis: 100%; }
+  form.name { flex-wrap: wrap; }
+  .name h1 { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 22px; line-height: 28px; }
+}
