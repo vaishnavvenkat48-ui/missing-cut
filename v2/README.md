@@ -45,7 +45,7 @@ Then open http://localhost:8000. To publish, upload this folder to any static ho
 | `index.html`, `style.css`, `app.js` | The page: one scroll through six scenes. A scene that needs an answer is added after it |
 | `world.mjs`, `art/` | The painted scenes and how their layers move. Positions: `art/world.json`, credits: `art/CREDITS.json` |
 | `cards.mjs`, `cards.css` | The deck of dropped shots |
-| `air.mjs` | Confetti, lamp flecks and dust |
+| `air.mjs`, `sparks.mjs` | What drifts in each scene, and what bursts: a turned card, a shot that came back, the mouse |
 | `story.mjs` | Every sentence that depends on the run |
 | `rule.mjs` | The question rule and the cost of a swap |
 | `clips/`, `tools/` | Footage, and the scripts that make the clips and save a real run |

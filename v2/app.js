@@ -2,6 +2,7 @@ import { pickQuestion } from './rule.mjs';
 import { paintScene, backlot, people, followScroll } from './world.mjs';
 import { createDeck } from './cards.mjs';
 import { createAir } from './air.mjs';
+import { createSparks } from './sparks.mjs';
 import { readRun, sourceLine, leadLine, count, sentence, question, offers, loss } from './story.mjs';
 
 const $ = id => document.getElementById(id);
@@ -9,6 +10,8 @@ const SHOT = 4;  // seconds, the length every clip is cut to
 const KEY = 'missing-cut';
 const FADE = 24; // px at the foot of the bar in which words fade out
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const sparks = createSparks($('sparks'), calm);
 
 let run, asked, pair, state, art;
 const clip = id => run.clips.find(c => c.id === id);
@@ -177,6 +180,7 @@ const order = Object.keys(open);
 const painted = {};
 const airs = {};
 const quiet = { x0: 0, x1: 0.45 }; // where the words are
+const across = { x0: -1, x1: 2 }; // words the whole way over
 
 /** Adds or removes scenes to match what has been answered, and refills the ones named. */
 function update(...changed) {
@@ -235,7 +239,7 @@ const onScreen = id => picture(clip(id));
 
 const fill = {
   cover() {
-    paint('cover', host => backlot(host, art, { screen: () => onScreen(run.cut[0]) }), { kind: 'confetti', quiet });
+    paint('cover', host => backlot(host, art, { screen: () => onScreen(run.cut[0]) }), { kind: 'confetti', density: 1.7, quiet });
     people(painted.cover, dropped().map(c => c.id), []);
   },
   watch() {
@@ -247,10 +251,10 @@ const fill = {
         const drawn = set.frames.find(f => f.clip === id), f = drawn ?? spare.shift();
         add(drawn ? `art/${f.src}` : still(clip(id)), f, f.depth, `bench bench-${i}${drawn ? '' : ' flat'}`);
       });
-    }), { kind: 'embers', quiet });
+    }), { kind: 'embers', density: 1.7, quiet });
   },
   guess() {
-    paint('guess', stacked('wall'));
+    paint('guess', stacked('wall'), { kind: 'embers', density: 1.1, quiet: across });
     strip(document.querySelector('#guess .strip'), run.cut);
     const given = state.guess !== null;
     $('guess-form').hidden = given;
@@ -258,7 +262,7 @@ const fill = {
     $('guess-kept').textContent = state.guess ? `You guessed ${quoted(state.guess)}` : 'No one came to mind.';
   },
   see() {
-    paint('see', stacked('wall'));
+    paint('see', stacked('wall'), { kind: 'embers', density: 1.3, quiet: across });
     const shots = dropped();
     $('see-title').replaceChildren('The AI left out ', missing(`${count(shots.length)} shots.`));
     $('guessed').textContent = state.guess ? quoted(state.guess) : 'no one';
@@ -273,8 +277,9 @@ const fill = {
     else deck = createDeck($('deck'), {
       cards: shots.map(c => ({ id: c.id, title: c.title, reason: sentence(c.reason), video: `clips/${c.file}`, poster: still(c) })),
       art: art.card, reduced: calm.matches, turned: state.turned,
-      onTurn(id) { if (!state.turned.includes(id)) state.turned.push(id); $('to-ask').hidden = false; save(); },
+      onTurn(id) { sparkle(); if (!state.turned.includes(id)) state.turned.push(id); $('to-ask').hidden = false; save(); },
       onAll() {
+        sparkle();
         state.all = true;
         $('to-ask').hidden = false;
         save();
@@ -288,7 +293,7 @@ const fill = {
   },
   ask() {
     const mine = Object.values(art.portrait).every(set => set.layers.some(l => l.clip === asked.id));
-    paint('ask', stacked('portrait', (set, add) => { if (!mine) add(onScreen(asked.id), set.frame, 0.9, 'on-screen'); }), { kind: 'dust', quiet, ...beam() });
+    paint('ask', stacked('portrait', (set, add) => { if (!mine) add(onScreen(asked.id), set.frame, 0.9, 'on-screen'); }), { kind: 'dust', density: 1.5, quiet, ...beam() });
     const text = question(asked), { answer, asking } = state;
     $('question').textContent = quoted(text).replaceAll('I can’t', 'I\u00a0can’t');
     $('question').classList.toggle('long', text.length > 110);
@@ -314,7 +319,7 @@ const fill = {
     $('change-answer').textContent = answer.kind === 'unknown' ? 'Answer it now' : 'Change the answer';
   },
   choose() {
-    paint('choose', stacked('dusk', undefined, [0.5, 0])); // its skyline stays below the words
+    paint('choose', stacked('dusk', undefined, [0.5, 0]), { kind: 'embers', density: 1.1, quiet: across }); // its skyline stays below the words
     $('choose-note').textContent = `“${asked.title}” can come back, but the reel stays at twenty seconds.`;
     document.querySelector('.back .picture').replaceChildren(shot(asked));
     document.querySelector('.back figcaption').textContent = words() ? quoted(words().words) : asked.title;
@@ -343,7 +348,7 @@ const fill = {
     }));
   },
   end() {
-    paint('end', host => backlot(host, art, { morning: true, screen: () => onScreen(state.cut[0]) }), { kind: 'confetti', density: 0.5, quiet });
+    paint('end', host => backlot(host, art, { morning: true, screen: () => onScreen(state.cut[0]) }), { kind: 'confetti', quiet });
     document.querySelector('#end .on-screen').src = still(clip(state.cut[0]));
     // The mist is gone and everyone is visible, except the people nobody could or would speak for.
     const back = asked && (state.cut.includes(asked.id) || words());
@@ -373,6 +378,7 @@ const fill = {
   },
 };
 let deck = null;
+const sparkle = () => setTimeout(() => { const card = document.querySelector('[data-place=middle]'); if (card) sparks.around(card.getBoundingClientRect()); }, 300); // as the card swings through
 
 /** The lamp of the portrait, as fractions of the scene, for the dust in its beam. */
 function beam() {
@@ -394,6 +400,8 @@ function decide(cut) {
   state.decided = true;
   update('end');
   glide('end');
+  // Paper flies only when somebody came back.
+  if (asked && cut.includes(asked.id)) setTimeout(sparks.cheer, 1000);
 }
 
 /** Asking again undoes everything that came from the last answer. */

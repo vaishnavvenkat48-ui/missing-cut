@@ -1,4 +1,5 @@
 // What drifts in the air: confetti over the backlot, dust in the projector beam, lamp flecks indoors.
+// Among it, in every scene, small stars glint and go out.
 //
 //   const air = createAir(canvas, { kind: "confetti" | "dust" | "embers", density, reduced, beam, quiet });
 //   air.start(); air.stop(); air.destroy();
@@ -8,6 +9,8 @@
 // Size the canvas with CSS (for example position:absolute; inset:0; width:100%; height:100%).
 // beam (dust only): x, y are the lamp as a fraction of the canvas; length is a fraction of its width;
 // angle and spread are radians, angle 0 pointing right and growing clockwise.
+
+import { star } from './sparks.mjs';
 
 const TAU = Math.PI * 2;
 const CONFETTI = ["#ee7f9b", "#ffb48c", "#a9ead0", "#fff2dc"];
@@ -24,7 +27,7 @@ export function createAir(canvas, { kind, density = 1, reduced = false, beam, qu
   if (!["confetti", "dust", "embers"].includes(kind)) throw new Error(`createAir: unknown kind "${kind}"`);
   const ctx = canvas.getContext("2d");
   const cone = { x: 0.82, y: 0.22, angle: 2.6, spread: 0.6, length: 0.65, ...beam };
-  let W = 0, H = 0, dpr = 0, parts = null, sprites = null;
+  let W = 0, H = 0, dpr = 0, parts = null, sprites = null, glints = null, shine = null;
   let frame = 0, last = 0, time = 0, wanted = false, seen = true, dead = false;
   let pushX = 0, pushY = 0, scrolled = 0, pointer = null;
 
@@ -73,6 +76,7 @@ export function createAir(canvas, { kind, density = 1, reduced = false, beam, qu
   }
 
   function makeSprites() {
+    shine = sprite(36, 36, 5, kind === "confetti" ? "#fffdf4" : "#ffe6b0", (g) => { g.translate(18, 18); star(g, 18); });
     if (kind === "confetti") {
       sprites = DEPTHS.map((d) => CONFETTI.map((color) => {
         const front = sprite(d.size, d.size * 0.66, d.blur, color, paper);
@@ -104,6 +108,7 @@ export function createAir(canvas, { kind, density = 1, reduced = false, beam, qu
     const room = Math.min(1.3, Math.max(0.5, Math.sqrt((W * H) / (1366 * 768))));
     const count = (n) => Math.max(0, Math.round(n * density * room));
     const any = () => ({ x: Math.random(), y: Math.random(), phase: between(0, TAU), speed: between(0.7, 1.3) });
+    glints = Array.from({ length: count(34) }, () => ({ ...any(), size: between(0.25, 1) }));
     if (kind === "confetti") {
       // Back to front, so the near pieces cross in front.
       const near = density > 0 ? (room < 0.8 ? 2 : 3) : 0;
@@ -180,6 +185,21 @@ export function createAir(canvas, { kind, density = 1, reduced = false, beam, qu
         ctx.globalAlpha = dim(p) * (0.2 + 0.8 * pulse * pulse) * (p.size > 40 ? 0.45 : 1);
         ctx.drawImage(sprites, p.x * W - p.size / 2, p.y * H - p.size / 2, p.size, p.size);
       }
+    }
+    drawGlints(dt);
+  }
+
+  function drawGlints(dt) {
+    ctx.globalCompositeOperation = "source-over";
+    for (const p of glints) {
+      p.phase += dt * 1.1 * p.speed;
+      // It moves somewhere else while it is dark.
+      if (p.phase > TAU) Object.assign(p, { x: Math.random(), y: Math.random(), phase: p.phase - TAU });
+      const light = Math.max(0, Math.sin(p.phase)) ** 3, r = p.size * (0.4 + 0.6 * light) * dpr;
+      if (light < 0.02) continue;
+      ctx.setTransform(r, 0, 0, r, p.x * W * dpr, p.y * H * dpr);
+      ctx.globalAlpha = light * dim(p);
+      ctx.drawImage(shine.image, -shine.w / 2, -shine.h / 2, shine.w, shine.h);
     }
   }
 
