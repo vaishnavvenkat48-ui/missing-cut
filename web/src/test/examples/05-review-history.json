@@ -1,0 +1,60 @@
+{
+  "request": {
+    "body": null,
+    "method": "GET",
+    "path": "/api/projects/p1/clips/C01/reviews"
+  },
+  "response": {
+    "body": {
+      "items": [
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "review": {
+            "basis": "",
+            "confirmed_tags": [],
+            "organiser_note": "They restored the signal before doors opened.",
+            "proposal": {
+              "evidence_ms": [
+                500,
+                2000,
+                3500
+              ],
+              "model_id": null,
+              "needs_review": true,
+              "observation": "Two people adjust a cable on a projector.",
+              "prompt_version": "precomputed-example-1",
+              "source": "saved",
+              "suggestion": "unknown"
+            },
+            "status": "pending"
+          }
+        },
+        {
+          "at": "2026-01-01T09:00:00.000Z",
+          "review": {
+            "basis": "Organiser confirmed",
+            "confirmed_tags": [
+              "repair"
+            ],
+            "organiser_note": "They restored the signal before doors opened.",
+            "proposal": {
+              "evidence_ms": [
+                500,
+                2000,
+                3500
+              ],
+              "model_id": null,
+              "needs_review": true,
+              "observation": "Two people adjust a cable on a projector.",
+              "prompt_version": "precomputed-example-1",
+              "source": "saved",
+              "suggestion": "unknown"
+            },
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    "status": 200
+  }
+}

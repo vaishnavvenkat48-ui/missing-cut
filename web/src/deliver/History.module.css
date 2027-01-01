@@ -1,0 +1,14 @@
+.panel { display: grid; gap: 16px; padding: 16px; border-radius: var(--radius); min-width: 0; overflow-wrap: anywhere; }
+.list { max-height: 360px; overflow: auto; scroll-snap-type: y proximity; }
+.list li { padding: 8px 0; border-top: 1px solid #9db3ae; scroll-snap-align: start; }
+.now { font-family: var(--body); font-weight: 400; }
+.small { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.blocked { border-left: 3px solid var(--caution); padding-left: 8px; font-weight: 600; }
+.compare { display: grid; gap: 8px; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.pickers label { display: grid; gap: 4px; flex: 1 1 240px; min-width: 0; font-size: 13px; }
+.diff { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.side { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.stage { background: var(--canvas); color: var(--text); padding: 8px; border-radius: var(--radius); min-width: 0; }
+@media (min-width: 900px) { .stage ol { grid-auto-columns: minmax(0, 1fr); } }

@@ -1,0 +1,2 @@
+.undo { flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-width: 0; }
+.undo p { flex: 1 1 200px; font-size: 14px; overflow-wrap: anywhere; }
