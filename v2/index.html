@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The Missing Cut</title>
+<meta name="description" content="An AI editor that shows who it left out, and asks why they mattered.">
+<meta name="theme-color" content="#2a1436">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/playfair-italic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cards.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<header>
+  <p class="name"><em>The Missing</em> <span class="splice" data-text="Cut">Cut</span></p>
+  <p id="source"></p>
+  <button type="button" id="again" class="quiet" hidden>Start again</button>
+</header>
+
+<main>
+  <p id="boot">If nothing appears, reload once. If this page was opened straight from a folder, run <code>py -m http.server</code> in that folder and open <code>http://localhost:8000</code>.</p>
+
+  <section id="cover" class="light" aria-labelledby="cover-title" hidden>
+    <div class="art" aria-hidden="true"></div><canvas class="air"></canvas>
+    <div class="text">
+      <h1 id="cover-title" class="lock" tabindex="-1"><em>The Missing</em> <span class="splice" data-text="Cut">Cut</span></h1>
+      <p class="lead" id="lead"></p>
+      <p class="start"><button type="button" id="enter" class="btn primary">Watch the reel</button> <span class="note">Silent film. About three minutes for everything.</span></p>
+    </div>
+  </section>
+
+  <section id="watch" class="dark" aria-labelledby="watch-title" hidden>
+    <div class="art" aria-hidden="true"></div><canvas class="air"></canvas>
+    <div class="text">
+      <h2 id="watch-title" tabindex="-1">An AI might cut it like this</h2>
+      <p>Five shots, twenty seconds.</p>
+      <p><button type="button" id="play" class="btn primary">Play the reel</button></p>
+    </div>
+  </section>
+
+  <section id="guess" class="dark wall" aria-labelledby="guess-title" hidden>
+    <div class="art" aria-hidden="true"></div>
+    <div class="text">
+      <h2 id="guess-title" tabindex="-1">Who’s <em>missing</em> from this reel?</h2>
+      <form id="guess-form">
+        <label for="guess-text">Type who or what you think was left out.</label>
+        <div class="row">
+          <input id="guess-text" maxlength="100" autocomplete="off" enterkeyhint="go">
+          <button class="btn primary">Show what was dropped</button>
+        </div>
+        <button type="button" id="no-guess" class="btn">I can’t think of anyone</button>
+      </form>
+      <p id="guess-kept" hidden></p>
+      <ol class="strip reel" aria-label="The reel you watched"></ol>
+    </div>
+  </section>
+
+  <section id="see" class="dark wall" aria-labelledby="see-title" hidden>
+    <div class="art" aria-hidden="true"></div>
+    <div class="text">
+      <div class="top">
+        <h2 id="see-title" tabindex="-1"></h2>
+        <p class="guess">You guessed <span class="words" id="guessed"></span></p>
+      </div>
+      <div id="deck"></div>
+      <ul class="dropped" hidden></ul>
+      <p class="next"><span id="see-note"></span> <button type="button" id="to-ask" class="btn primary"></button></p>
+    </div>
+  </section>
+
+  <section id="ask" class="dark" aria-labelledby="ask-title" hidden>
+    <div class="art" aria-hidden="true"></div><canvas class="air"></canvas>
+    <div class="text">
+      <h2 id="ask-title" class="sr-only" tabindex="-1">The AI has one question</h2>
+      <blockquote id="question"></blockquote>
+      <div class="replies">
+        <button type="button" class="btn primary" data-reply="self">Answer</button>
+        <button type="button" class="btn" data-reply="witness">Ask someone who was there</button>
+        <button type="button" class="btn" data-reply="didnt">It didn’t matter</button>
+        <button type="button" class="btn" data-reply="unknown">I don’t know</button>
+      </div>
+      <form id="tell-form" novalidate hidden>
+        <h3 id="tell-title" tabindex="-1">What was happening here?</h3>
+        <p id="hand-over">Hand this screen to them, or type what they say.</p>
+        <label for="words">In your own words</label>
+        <textarea id="words" rows="2" maxlength="200" aria-describedby="words-error"></textarea>
+        <p class="error" id="words-error"></p>
+        <label for="credit">Who should we credit? <span>A name, a role, or nothing.</span></label>
+        <input id="credit" maxlength="60" autocomplete="off">
+        <fieldset aria-describedby="show-error">
+          <legend>Can we show these words with the reel?</legend>
+          <label><input type="radio" name="show" value="yes"> Yes</label>
+          <label><input type="radio" name="show" value="no"> No</label>
+        </fieldset>
+        <p class="error" id="show-error"></p>
+        <p class="row"><button class="btn primary">Save these words</button>
+        <button type="button" id="tell-back" class="btn">Back</button></p>
+        <p class="note">Kept only in this tab. If you choose no, not kept at all.</p>
+      </form>
+      <div id="answered" hidden>
+        <p></p>
+        <button type="button" id="change-answer" class="btn"></button>
+      </div>
+      <div class="shown">
+        <div class="picture print"></div>
+        <details>
+          <summary>Why this shot?</summary>
+          <p>One question per reel. This is the first dropped shot whose activity appears nowhere in the reel and whose importance the AI could not explain.</p>
+          <p id="how-often"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="choose" class="light" data-bar="dark" aria-labelledby="choose-title" hidden>
+    <div class="art" aria-hidden="true"></div>
+    <div class="text">
+      <div class="top">
+        <div>
+          <h2 id="choose-title" tabindex="-1">Who would you <em>lose?</em></h2>
+          <p id="choose-note"></p>
+        </div>
+        <figure class="back"><div class="picture print"></div><figcaption></figcaption></figure>
+      </div>
+      <div class="offers"></div>
+      <p class="keep"><button type="button" id="keep" class="btn">Keep the original</button></p>
+    </div>
+  </section>
+
+  <section id="end" class="light" aria-labelledby="end-title" hidden>
+    <div class="art" aria-hidden="true"></div><canvas class="air"></canvas>
+    <div class="text">
+      <div id="card"></div>
+      <div class="outcome">
+        <h2 id="end-title" tabindex="-1"></h2>
+        <p id="end-note"></p>
+        <p class="row">
+          <button type="button" id="play-final" class="btn primary">Play your reel</button>
+          <button type="button" id="undo" class="btn">Undo</button>
+          <button type="button" id="reopen" class="btn"></button>
+        </p>
+        <ol class="strip reel" aria-label="Your reel"></ol>
+      </div>
+    </div>
+    <footer>
+      <p class="lock" aria-hidden="true"><em>The Missing</em> <span class="splice" data-text="Cut">Cut</span></p>
+      <p>AI chooses shots. People know what mattered.</p>
+      <p class="note">Sky after Simon Denis, Study of Clouds with a Sunset near Rome, J. Paul Getty Museum, CC0. Everything else is drawn for this project.</p>
+    </footer>
+  </section>
+</main>
+
+<section id="film" aria-label="The reel" hidden>
+  <div class="stage">
+    <img id="still" alt="">
+    <video muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+    <video muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  </div>
+  <div class="controls">
+    <p id="film-label"></p>
+    <button type="button" id="pause" class="btn">Pause</button>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="time"><span id="time">0:00</span> / 0:20</p>
+    <button type="button" id="skip" class="btn">Skip</button>
+  </div>
+</section>
+
+<dialog id="again-dialog" aria-labelledby="again-title">
+  <h2 id="again-title">Start again?</h2>
+  <p>This clears the guess, the answer and your reel from this tab.</p>
+  <form method="dialog" class="row"><button class="btn primary" value="yes">Start again</button><button class="btn" value="no" autofocus>Keep going</button></form>
+</dialog>
+<p id="say" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
